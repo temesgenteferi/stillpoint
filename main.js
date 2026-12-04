@@ -71,7 +71,7 @@ function whenVisible(el, fn, margin) {
 if (!reduceMotion) {
   var groups = ['.head', '.problem-row > div', '.steps > .step', '.principles > .principle', '.pricing > .plan',
     '.feature', '.stats > .stat', '.quotes > .quote', '.wont > div', '.p-row', '.letter', '.faq',
-    '.table-wrap', '.bento > div', '.week-switch', '.week.solo', '.chips-row', '.more-row', '.story', '.facts', '.ways > div', '.team > .person', '.contact > div', '.checker', '.swaps > .swap-card', '.templates > .template', '.timeline > .t', '.join-band', '.featured > .post', '.featured-side > .post', '.essay', '.stack > .s', '.benefits > .benefit', '.role', '.subscribe > div'];
+    '.table-wrap', '.bento > div', '.week-switch', '.week.solo', '.chips-row', '.more-row', '.story', '.facts', '.ways > div', '.team > .person', '.contact-main', '.contact-row', '.checker', '.swaps > .swap-card', '.templates > .template', '.timeline > .t', '.join-band', '.featured > .post', '.featured-side > .post', '.essay', '.stack > .s', '.benefits > .benefit', '.role', '.subscribe > div'];
   document.querySelectorAll(groups.join(',')).forEach(function (el) {
     if (el.closest('.hero')) return;
     var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(groups.join(',')); });
@@ -197,8 +197,8 @@ if (checker) {
 /* Templates: copy to clipboard */
 document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
-    var text = btn.closest('.template').querySelector('pre').textContent;
-    var done = function () { btn.textContent = 'Copied'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800); };
+    var label = btn.textContent; var text = btn.dataset.copy || btn.closest('.template').querySelector('pre').textContent;
+    var done = function () { btn.textContent = 'Copied'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = label; btn.classList.remove('ok'); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
   });
 });
@@ -247,4 +247,28 @@ if (problem) {
     c.style.setProperty("--pd", (window.innerWidth > 900 ? i * 350 : 0) + "ms");
     whenVisible(c, function () { setTimeout(function () { c.classList.add("done"); }, reduceMotion ? 0 : 900); }, "0px 0px -25% 0px");
   });
+}
+
+/* Contact: live Copenhagen time and studio status */
+var clock = document.querySelector('[data-cph-clock]');
+if (clock) {
+  var tick = function () {
+    var now = new Date();
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Copenhagen', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+        .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+    } catch (e) { return; }
+    var h = parseInt(parts.hour, 10), day = parts.weekday, time = parts.hour + ':' + parts.minute;
+    var weekend = day === 'Sat' || day === 'Sun';
+    var state, open = false;
+    if (weekend) state = 'Weekend. We reply on Monday';
+    else if (day === 'Fri') state = 'Quiet Friday. Replies may wait until Monday';
+    else if (h >= 9 && h < 17) { state = 'In the studio, replying today'; open = true; }
+    else state = 'After hours. We reply tomorrow';
+    clock.classList.toggle('open', open);
+    clock.lastElementChild.textContent = time + ' in Copenhagen · ' + state;
+  };
+  tick();
+  setInterval(tick, 30000);
 }
