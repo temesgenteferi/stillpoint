@@ -47,33 +47,30 @@
       </form>
       <p class="form-note" aria-live="polite"></p>
 
-      <div class="cal" role="img" aria-label="Example week: Stillpoint turns five of nine meetings into async notes">
-        <div class="cal-head">
-          <span class="cal-title">Design team · Week 48</span>
-          <span class="cal-stat"><span class="dot" style="width:9px;height:9px"></span>5 of 9 meetings could be a note · 4.5 h back</span>
+      <div class="shelf-scene">
+      <div class="shelf" data-shelf role="img" aria-label="Example week: nine meetings stand crowded on a shelf, then five of them tip over into a neat pile of async notes, leaving four meetings with room around them">
+        <div class="shelf-head">
+          <span class="shelf-title">Design team · Week 48</span>
+          <span class="shelf-stat"><span class="dot"></span><span data-shelf-stat>9 meetings this week</span></span>
         </div>
-        <div class="cal-grid">
-          <div class="day"><div class="day-name">Mon</div>
-            <div class="mtg go">Weekly status<span>9:00 · 45 min</span></div>
-            <div class="mtg">Design critique<span>14:00 · 60 min</span></div>
+        <div class="shelf-stage">
+          <div class="shelf-blocks">
+            <i class="b note stripes" data-k="w46 h45" data-label="Weekly status · 45 min · now a note"><b class="face"></b></i>
+            <i class="b keep sky" data-k="w96 h60" data-label="Design critique · 60 min · stays"></i>
+            <i class="b note dots" data-k="w40 h30" data-label="Project FYI sync · 30 min · now a note"><b class="face"></b></i>
+            <i class="b keep deep" data-k="w150 h90" data-label="Client workshop · 90 min · stays"></i>
+            <i class="b note lines" data-k="w52 h45" data-label="Roadmap update · 45 min · now a note"><b class="face"></b></i>
+            <i class="b note dashed" data-k="w44 h30 lean" data-label="Handoff check-in · 30 min · now a note"><b class="face"></b></i>
+            <i class="b keep haze" data-k="w72 h30" data-label="1:1 with lead · 30 min · stays"></i>
+            <i class="b note horizon" data-k="w48 h60" data-label="Friday recap · 60 min · now a note"><b class="face"></b></i>
+            <i class="b keep dotgrad" data-k="w110 h60" data-label="Team lunch · 60 min · stays"></i>
           </div>
-          <div class="day"><div class="day-name">Tue</div>
-            <div class="mtg go">Project FYI sync<span>10:00 · 30 min</span></div>
-            <div class="free"></div>
-          </div>
-          <div class="day"><div class="day-name">Wed</div>
-            <div class="mtg">Client workshop<span>11:00 · 90 min</span></div>
-            <div class="mtg go">Roadmap update<span>15:00 · 45 min</span></div>
-          </div>
-          <div class="day"><div class="day-name">Thu</div>
-            <div class="mtg go">Handoff check-in<span>9:30 · 30 min</span></div>
-            <div class="mtg">1:1 with lead<span>13:00 · 30 min</span></div>
-          </div>
-          <div class="day"><div class="day-name">Fri</div>
-            <div class="mtg go">Friday recap<span>16:00 · 60 min</span></div>
-            <div class="mtg">Team lunch<span>12:00 · 60 min</span></div>
-          </div>
+          <span class="shelf-tag tag-keep">4 meetings stay, with room around them</span>
+          <span class="shelf-tag tag-notes">5 notes, read when it suits you</span>
+          <span class="shelf-scan" aria-hidden="true"></span>
+          <span class="shelf-pill" aria-hidden="true"></span>
         </div>
+      </div>
       </div>
     </div>
   </header>
@@ -205,8 +202,10 @@
     </div>
   </section>
 
-  <section id="join" class="wrap closing">
-    <span class="dot" style="width:22px;height:22px"></span>
+  <section id="join" class="panel-dawn">
+    <div class="wrap closing">
+    <div class="sunrise" aria-hidden="true"><span class="sun"></span></div>
+    <span class="eyebrow">Monday, 9:00 · Nothing until 11</span>
     <h2 class="h2">Take back a quiet morning.</h2>
     <p>Join the waitlist. We'll write when Stillpoint is ready for your team.</p>
     <form class="waitlist" data-form novalidate>
@@ -215,6 +214,7 @@
       <button class="btn" type="submit">Join the waitlist</button>
     </form>
     <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
+    </div>
   </section>
 
   <footer class="footer">
