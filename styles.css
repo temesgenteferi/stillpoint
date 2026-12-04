@@ -917,3 +917,7 @@ img.avatar { object-fit: cover; object-position: 50% 22%; }
 .person p { margin-top: 16px; }
 .in-link { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--slate); background: var(--white); border: 1px solid var(--line); transition: color .3s ease, border-color .3s ease, background-color .3s ease; }
 .in-link:hover, .in-link:focus-visible { color: var(--deep); border-color: var(--line-strong); background: var(--haze); }
+.person-name { position: relative; display: block; padding-right: 42px; }
+.person-name h3 { font-size: 18px; line-height: 24px; }
+.person-name .in-link { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.person > span { margin-top: 2px; line-height: 21px; }
