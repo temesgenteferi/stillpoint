@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works · Stillpoint</title>
+<meta name="description" content="How Stillpoint reads your week, flags meetings that could be async and drafts the note for you.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#B9D3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="frame">
+  <header class="hero page" id="top">
+    <div class="wrap nav">
+      <div class="nav-bar">
+        <a href="index.html" aria-label="Stillpoint home"><img src="assets/logo-nav.svg" width="136" height="29" alt="stillpoint"></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="how-it-works.html" aria-current="page">How it works</a>
+          <a href="principles.html">Principles</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="nav-end">
+          <a class="btn sm" href="#join">Join the waitlist</a>
+          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+        </div>
+      </div>
+      <nav class="menu-panel" id="menu" aria-label="Menu">
+          <a href="how-it-works.html" aria-current="page">How it works</a>
+          <a href="principles.html">Principles</a>
+          <a href="pricing.html">Pricing</a>
+        <a class="btn" href="#join">Join the waitlist</a>
+      </nav>
+    </div>
+
+    <div class="wrap hero-inner">
+      <span class="eyebrow">How it works</span>
+      <h1>From meeting to note in three quiet steps.</h1>
+      <p class="lede">Stillpoint reads your team's calendar, finds the meetings that could be a message, and drafts the note for you. Nothing changes until you say yes.</p>
+    </div>
+  </header>
+
+  <section class="wrap" style="padding-top:35px">
+    <nav class="step-tabs" aria-label="Steps"><div class="step-tabs-inner" data-step-tabs><span class="slider" aria-hidden="true"></span><a href="#connect"><span>01</span>Connect</a><a href="#review"><span>02</span>Review</a><a href="#replace"><span>03</span>Replace</a></div></nav>
+    <div class="features">
+      <div class="feature" id="connect">
+        <div class="feature-text">
+          <span class="num">01 · Connect</span>
+          <h2>It reads your week, quietly.</h2>
+          <p>Connect Google Calendar or Outlook in under a minute. Stillpoint looks at recurring and one-off meetings: who's invited, how long they run and what the agenda says.</p>
+          <ul class="ticks">
+            <li>Read-only access. It never edits on its own.</li>
+            <li>Works with the calendar your team already uses.</li>
+            <li>No new app to open every morning.</li>
+          </ul>
+        </div>
+        <div class="visual haze">
+          <div class="card"><span>Google Calendar</span><span class="pill">Connected</span></div>
+          <div class="card"><span>Outlook</span><span class="v">Available</span></div>
+          <div class="card"><span>This week</span><span class="v">9 meetings · 11.5 h</span></div>
+          <div class="card"><span>People on the team</span><span class="v">6</span></div>
+        </div>
+      </div>
+
+      <div class="feature flip" id="review">
+        <div class="feature-text">
+          <span class="num">02 · Review</span>
+          <h2>It flags what could be async.</h2>
+          <p>Status updates, FYI syncs and meetings that never end in a decision are marked for review. Workshops, 1:1s and anything creative stay exactly where they are.</p>
+          <ul class="ticks">
+            <li>A short reason for every suggestion.</li>
+            <li>One weekly review, never a stream of alerts.</li>
+            <li>Keep, skip or convert with one tap.</li>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="card"><span>Weekly status · 45 min</span><span class="pill">Could be async</span></div>
+          <div class="card"><span>Project FYI sync · 30 min</span><span class="pill">Could be async</span></div>
+          <div class="card"><span>Friday recap · 60 min</span><span class="pill">Could be async</span></div>
+          <div class="card"><span>Client workshop · 90 min</span><span class="pill keep">Keep</span></div>
+          <div class="card"><span>1:1 with lead · 30 min</span><span class="pill keep">Keep</span></div>
+        </div>
+      </div>
+
+      <div class="feature" id="replace">
+        <div class="feature-text">
+          <span class="num">03 · Replace</span>
+          <h2>It writes the note for you.</h2>
+          <p>When you convert a meeting, Stillpoint drafts a short note from the agenda and last week's updates. You edit it, approve it, and the calendar slot is freed for everyone.</p>
+          <ul class="ticks">
+            <li>Drafts you review before anything is sent.</li>
+            <li>Posts to email, Slack or the calendar invite.</li>
+            <li>Shared templates keep notes consistent.</li>
+          </ul>
+        </div>
+        <div class="visual haze">
+          <div class="doc">
+            <div class="doc-head"><b>Status · Week 48</b><span class="pill">Draft</span></div>
+            <dl>
+              <dt>Design</dt><dd>Homepage hero approved. Pricing page in review.</dd>
+              <dt>Eng</dt><dd>Waitlist form live. Calendar sync in testing.</dd>
+              <dt>Blockers</dt><dd>None this week.</dd>
+            </dl>
+            <div class="doc-actions"><span>Approve and send</span><span>Edit</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-dark">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">The difference</span>
+        <h2 class="h2">Same team. Same work. A calmer week.</h2>
+        <p style="color:var(--night-dim)">A typical six-person design team, before and after one weekly review with Stillpoint.</p>
+      </div>
+      <div class="week-switch">
+        <div class="billing" data-week role="group" aria-label="Show the week">
+          <button type="button" data-state="before" aria-pressed="true">Without Stillpoint</button>
+          <button type="button" data-state="after" aria-pressed="false">With Stillpoint</button>
+        </div>
+      </div>
+      <div class="week solo" data-state="before" role="img" aria-label="A team week: 9 meetings without Stillpoint, 4 meetings and 5 notes with it">
+        <div class="week-head"><b data-before="Without Stillpoint" data-after="With Stillpoint">Without Stillpoint</b><span data-before="9 meetings · 11.5 h" data-after="4 meetings · 5 notes · 7 h">9 meetings · 11.5 h</span></div>
+        <div class="week-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+        <div class="week-grid">
+          <div class="week-day"><i class="c"></i><i class="m"></i><i class="f"></i><i class="m"></i><i class="c"></i><i class="f"></i><i class="c"></i><i class="f"></i></div>
+          <div class="week-day"><i class="f"></i><i class="c"></i><i class="c"></i><i class="f"></i><i class="m"></i><i class="f"></i><i class="c"></i><i class="f"></i></div>
+          <div class="week-day"><i class="c"></i><i class="f"></i><i class="m"></i><i class="m"></i><i class="f"></i><i class="c"></i><i class="c"></i><i class="f"></i></div>
+          <div class="week-day"><i class="c"></i><i class="m"></i><i class="f"></i><i class="c"></i><i class="f"></i><i class="m"></i><i class="c"></i><i class="f"></i></div>
+          <div class="week-day"><i class="f"></i><i class="c"></i><i class="m"></i><i class="f"></i><i class="c"></i><i class="f"></i><i class="c"></i><i class="c"></i></div>
+        </div>
+      </div>
+      <div class="legend"><span><i></i>Meeting</span><span><i class="n"></i>Replaced by a note</span></div>
+      <div class="stats">
+        <div class="stat"><b data-count="4.5" data-dec="1" data-suffix=" h">4.5 h</b><span>of meetings back for the team, every week</span></div>
+        <div class="stat"><b data-count="5" data-suffix=" of 9">5 of 9</b><span>meetings became a two-minute read</span></div>
+        <div class="stat"><b data-count="10" data-suffix=" min">10 min</b><span>for the weekly review, start to finish</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-gap">
+    <div class="head" style="margin-bottom:0">
+      <span class="eyebrow">Works with</span>
+      <h2 class="h2">Fits the tools you already use.</h2>
+      <p>No migration and no new habits. Stillpoint sits on top of your calendar and sends notes where your team already reads.</p>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="chips-row"><span>Google Calendar</span><span>Outlook</span><span>Slack</span><span>Gmail</span><span>Google Meet</span><span>Zoom</span><span>Microsoft Teams</span><span class="soon">Notion · soon</span><span class="soon">Linear · soon</span></div>
+        <div class="chips-row" aria-hidden="true"><span>Google Calendar</span><span>Outlook</span><span>Slack</span><span>Gmail</span><span>Google Meet</span><span>Zoom</span><span>Microsoft Teams</span><span class="soon">Notion · soon</span><span class="soon">Linear · soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">The quiet details</span>
+      <h2 class="h2">Small decisions that keep it calm.</h2>
+    </div>
+    <div class="bento">
+      <div class="wide">
+        <div class="mail">
+          <div class="mail-top"><span class="dot" style="width:18px;height:18px"></span><b>Your week, with less noise</b><small>Mon 8:00</small></div>
+          <div class="mail-line"><span>Weekly status could be a note</span><span class="pill">45 min back</span></div>
+          <div class="mail-line"><span>Friday recap could be a note</span><span class="pill">60 min back</span></div>
+          <div class="mail-line"><span>Client workshop looks worth keeping</span><span class="pill keep">Keep</span></div>
+        </div>
+        <div class="b-text"><h3>One summary a week</h3><p>Every Monday, one short email with the week's suggestions. Review it in ten minutes, then forget about us.</p></div>
+      </div>
+      <div>
+        <div class="reason"><b>Why “Weekly status”?</b>Same six people, no decision in the last four meetings, and the agenda is a list of updates.</div>
+        <div class="b-text"><h3>A reason for every suggestion</h3><p>You see why, so you can judge for yourself.</p></div>
+      </div>
+      <div>
+        <div class="switches">
+          <div class="switch-row"><span id="sw1">Weekly summary</span><button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="sw1"></button></div>
+          <div class="switch-row"><span id="sw2">Real-time alerts</span><button class="toggle" type="button" role="switch" aria-checked="false" aria-labelledby="sw2"></button></div>
+          <div class="switch-row"><span id="sw3">Slack digest</span><button class="toggle" type="button" role="switch" aria-checked="false" aria-labelledby="sw3"></button></div>
+        </div>
+        <div class="b-text"><h3>Quiet by default</h3><p>Everything beyond the weekly summary is opt-in.</p></div>
+      </div>
+      <div class="wide">
+        <div class="approve-stack">
+          <div class="approve"><span class="avatar">MA</span><span><b>Maja approved</b> · Friday recap is now a note</span><span class="pill">Sent</span></div>
+          <div class="approve"><span class="avatar">JL</span><span><b>Jonas kept</b> · Client workshop stays on the calendar</span><span class="pill keep">Kept</span></div>
+        </div>
+        <div class="b-text"><h3>People have the final say</h3><p>Stillpoint suggests and drafts. The organiser approves, edits or keeps the meeting, and nothing changes until they do.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <span class="eyebrow">Questions</span>
+      <h2 class="h2">Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Will Stillpoint cancel meetings on its own?</summary><p>Never. It only suggests. A meeting changes only when someone on your team approves the suggestion, and the organiser always has the final say.</p></details>
+      <details><summary>How does it decide what could be async?</summary><p>It looks at the shape of a meeting: recurring status updates, one-way information, large invite lists with few speakers, and agendas with no decision to make. Each suggestion comes with a short reason, so you can judge for yourself.</p></details>
+      <details><summary>Who writes the notes?</summary><p>Stillpoint drafts them from the agenda and recent updates, then the organiser edits and approves. Nothing is sent without a person reading it first.</p></details>
+      <details><summary>What happens to our calendar data?</summary><p>It's encrypted, stored in the EU, never sold and never used to train AI models. Disconnect your calendar and your data is deleted within 24 hours.</p></details>
+      <details><summary>How long does setup take?</summary><p>About a minute to connect, and around ten minutes for your first weekly review.</p></details>
+    </div>
+  </section>
+
+  <section id="join" class="wrap closing">
+    <span class="dot" style="width:22px;height:22px"></span>
+    <h2 class="h2">Take back a quiet morning.</h2>
+    <p>Join the waitlist. We'll write when Stillpoint is ready for your team.</p>
+    <form class="waitlist" data-form novalidate>
+      <label class="sr" for="email-closing">Work email</label>
+      <input id="email-closing" type="email" placeholder="you@team.com" autocomplete="email">
+      <button class="btn" type="submit">Join the waitlist</button>
+    </form>
+    <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <img src="assets/logo-footer.svg" width="124" height="26" alt="stillpoint">
+          <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
+        </div>
+        <nav class="foot-col" aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="principles.html">Principles</a><a href="pricing.html">Pricing</a><a href="#join">Join the waitlist</a></nav>
+        <nav class="foot-col" aria-label="Resources"><h4>Resources</h4><a href="#top">Meeting guide</a><a href="#top">Blog</a><a href="#top">Help centre</a><a href="#top">Trust centre</a></nav>
+        <nav class="foot-col" aria-label="Company"><h4>Company</h4><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Press</a><a href="#join">Contact</a></nav>
+      </div>
+      <div class="foot-bottom">
+        <div class="socials">
+          <a href="#top" aria-label="Stillpoint on LinkedIn"><img src="assets/social-linkedin.svg" width="16" height="16" alt=""></a>
+          <a href="#top" aria-label="Stillpoint on X"><img src="assets/social-x.svg" width="16" height="16" alt=""></a>
+        </div>
+        <span>© 2026 Stillpoint ApS. All rights reserved.</span>
+        <nav class="foot-legal" aria-label="Legal"><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Cookies</a></nav>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
