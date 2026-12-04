@@ -18,7 +18,7 @@ document.querySelectorAll('[data-form]').forEach(function (form) {
       return;
     }
     note.className = 'form-note ok';
-    note.textContent = "You're on the list. We'll be in touch, quietly.";
+    note.textContent = form.dataset.ok || "You're on the list. We'll be in touch, quietly.";
     input.value = '';
   });
 });
@@ -71,7 +71,7 @@ function whenVisible(el, fn, margin) {
 if (!reduceMotion) {
   var groups = ['.head', '.problem-row > div', '.steps > .step', '.principles > .principle', '.pricing > .plan',
     '.feature', '.stats > .stat', '.quotes > .quote', '.wont > div', '.p-row', '.letter', '.faq',
-    '.table-wrap', '.bento > div', '.week-switch', '.week.solo', '.chips-row', '.more-row'];
+    '.table-wrap', '.bento > div', '.week-switch', '.week.solo', '.chips-row', '.more-row', '.story', '.facts', '.ways > div', '.team > .person', '.contact > div', '.checker', '.swaps > .swap-card', '.templates > .template', '.timeline > .t', '.join-band', '.featured > .post', '.featured-side > .post', '.essay', '.stack > .s', '.benefits > .benefit', '.role', '.subscribe > div'];
   document.querySelectorAll(groups.join(',')).forEach(function (el) {
     if (el.closest('.hero')) return;
     var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(groups.join(',')); });
@@ -163,3 +163,88 @@ document.querySelectorAll('.toggle').forEach(function (t) {
 /* Principles manifesto: settles into focus once, when it comes into view */
 var manifesto = document.querySelector('.manifesto');
 if (manifesto) whenVisible(manifesto, function () { manifesto.classList.add('settled'); }, '0px 0px -20% 0px');
+
+/* Meeting guide: four-question check */
+var checker = document.querySelector('[data-checker]');
+if (checker) {
+  var verdict = checker.querySelector('.verdict');
+  var vText = verdict.querySelector('.verdict-text');
+  var say = function (title, sub) {
+    vText.innerHTML = '<b></b><span></span>';
+    vText.querySelector('b').textContent = title;
+    vText.querySelector('span').textContent = sub;
+    vText.classList.remove('swap'); void vText.offsetWidth; vText.classList.add('swap');
+  };
+  checker.addEventListener('click', function (e) {
+    var btn = e.target.closest('.q button');
+    if (!btn) return;
+    btn.parentElement.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    var qs = checker.querySelectorAll('.q'), answered = 0, meet = 0, note = 0;
+    qs.forEach(function (q) {
+      var on = q.querySelector('button[aria-pressed="true"]');
+      if (!on) return;
+      answered++;
+      if (on.dataset.a === 'yes') { if (q.dataset.q === 'meet') meet++; else note++; }
+    });
+    if (answered < qs.length) { say((qs.length - answered) + ' to go.', 'Keep going. Nothing is saved or sent.'); verdict.classList.remove('done'); return; }
+    verdict.classList.add('done');
+    if (meet > note) say('Keep the meeting.', 'Share a short agenda first, and end with a written decision.');
+    else if (note > meet) say('Make it a note.', 'Use a template below, and invite questions in writing.');
+    else say('Try a note first.', 'Send it as a note this week, and meet only if questions pile up.');
+  });
+}
+
+/* Templates: copy to clipboard */
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.closest('.template').querySelector('pre').textContent;
+    var done = function () { btn.textContent = 'Copied'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+  });
+});
+
+/* Filter lists by chip (blog topics, careers teams) */
+function chipFilter(groupSel, itemSel, key) {
+  var group = document.querySelector(groupSel);
+  if (!group) return;
+  group.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    group.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    var v = btn.dataset[key];
+    document.querySelectorAll(itemSel).forEach(function (el) {
+      el.removeAttribute('data-reveal'); el.classList.remove('in');
+      el.hidden = !(v === 'all' || el.dataset[key] === v);
+      if (!el.hidden && !reduceMotion) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+    });
+  });
+}
+chipFilter('[data-topics]', '.essay', 'topic');
+chipFilter('[data-roles-filter]', '.role', 'dept');
+
+/* About: numbers roll up like an odometer */
+document.querySelectorAll('[data-roll]').forEach(function (el) {
+  if (reduceMotion) return;
+  var digits = el.dataset.roll.split('');
+  el.innerHTML = '';
+  el.setAttribute('aria-label', el.dataset.roll);
+  var wrap = document.createElement('span'); wrap.className = 'roll'; wrap.setAttribute('aria-hidden', 'true');
+  var cols = digits.map(function (d, i) {
+    var col = document.createElement('span'); col.className = 'col';
+    for (var n = 0; n <= 9; n++) { var s = document.createElement('span'); s.textContent = n; col.appendChild(s); }
+    col.style.setProperty('--rd2', i * 120 + 'ms');
+    wrap.appendChild(col);
+    return { col: col, d: +d };
+  });
+  el.appendChild(wrap);
+  whenVisible(el, function () { cols.forEach(function (c) { c.col.style.transform = 'translateY(-' + c.d * 1.15 + 'em)'; }); });
+});
+
+/* Home problem cards: each meeting becomes a note once its card is in view (staggered on desktop, one by one when stacked) */
+var problem = document.querySelector("[data-problem]");
+if (problem) {
+  Array.prototype.forEach.call(problem.children, function (c, i) {
+    c.style.setProperty("--pd", (window.innerWidth > 900 ? i * 350 : 0) + "ms");
+    whenVisible(c, function () { setTimeout(function () { c.classList.add("done"); }, reduceMotion ? 0 : 900); }, "0px 0px -25% 0px");
+  });
+}
