@@ -340,8 +340,13 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
   .features { gap: 72px; }
   .compare, .stats, .quotes { grid-template-columns: 1fr; }
   .wont { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .p-row { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
-  .p-num { font-size: 36px; }
+  /* Small screens: icon left and number right on one line, then title and text */
+  .p-row { grid-template-columns: auto 1fr; grid-template-areas: "icon num" "title title" "body body"; gap: 20px 16px; padding: 40px 0; align-items: center; }
+  .p-title { display: contents; }
+  .p-title .icon { grid-area: icon; }
+  .p-title h2 { grid-area: title; }
+  .p-body { grid-area: body; }
+  .p-num { grid-area: num; justify-self: end; font-size: 32px; }
   .letter { padding: 36px 28px; }
 }
 @media (max-width: 600px) {
@@ -452,9 +457,6 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
 .approve-stack { display: grid; gap: 8px; }
 .approve + .approve { opacity: .6; }
 
-/* Principles: manifesto words light up as you scroll */
-.js .manifesto .w { opacity: .28; transition: opacity .35s ease; }
-.js .manifesto .w.lit { opacity: 1; }
 
 /* Pricing: price change */
 .swap { display: inline-block; animation: swap .45s var(--ease); }
@@ -476,7 +478,7 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .marquee-track > [aria-hidden] { display: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
-  .js .manifesto .w { opacity: 1; }
+  .js .manifesto, .js .manifesto em { opacity: 1; filter: none; transform: none; transition: none; background-size: 100% 1.5px; }
   .step-tabs .slider, .week.solo .week-day i, .toggle, .toggle::after, .swap { transition: none; animation: none; }
 }
 
@@ -514,3 +516,11 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
 .hero-plans .billing-row { margin: 0 0 32px; }
 .hero:has(.hero-plans) { padding-bottom: 96px; background: linear-gradient(180deg, #B9D3EC 0%, #DCE9F5 30%, #F7F8F8 72%, #ECE6DE 100%); }
 @media (max-width: 600px) { .hero-plans { margin-top: 40px; padding-left: 28px; padding-right: 28px; } }
+
+/* Principles manifesto: the sentence settles into focus once (like a breath out),
+   then a soft sky underline draws under the key phrase. One moment, not scroll-scrubbed. */
+.manifesto em { background: linear-gradient(90deg, #8FAFCF, #C9DAEA 55%, #E6DED4) 0 92% / 0 1.5px no-repeat; padding-bottom: 2px; }
+.js .manifesto { opacity: 0; filter: blur(8px); transform: translateY(6px); transition: opacity 1.4s var(--ease), filter 1.6s var(--ease), transform 1.6s var(--ease); }
+.js .manifesto.settled { opacity: 1; filter: blur(0); transform: none; }
+.js .manifesto em { transition: background-size 1.2s var(--ease) 1.1s; }
+.js .manifesto.settled em { background-size: 100% 1.5px; }

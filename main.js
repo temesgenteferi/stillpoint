@@ -159,30 +159,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   t.addEventListener('click', function () { t.setAttribute('aria-checked', String(t.getAttribute('aria-checked') !== 'true')); });
 });
 
-/* Principles manifesto: words light up as it passes through the viewport */
+
+/* Principles manifesto: settles into focus once, when it comes into view */
 var manifesto = document.querySelector('.manifesto');
-if (manifesto) {
-  var wrapWords = function (node) {
-    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) {
-        var frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s);
-        });
-        n.parentNode.replaceChild(frag, n);
-      } else if (n.nodeType === 1) { wrapWords(n); }
-    });
-  };
-  wrapWords(manifesto);
-  var words = manifesto.querySelectorAll('.w');
-  var light = function () {
-    var r = manifesto.getBoundingClientRect(), vh = window.innerHeight;
-    var p = reduceMotion ? 1 : Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.55)));
-    var n = Math.round(p * words.length);
-    words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
-  };
-  window.addEventListener('scroll', light, { passive: true });
-  light();
-}
+if (manifesto) whenVisible(manifesto, function () { manifesto.classList.add('settled'); }, '0px 0px -20% 0px');
