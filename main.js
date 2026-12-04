@@ -272,3 +272,7 @@ if (clock) {
   tick();
   setInterval(tick, 30000);
 }
+
+/* About: ledger bars fill on view */
+var ledger = document.querySelector('[data-ledger]');
+if (ledger) whenVisible(ledger, function () { ledger.classList.add('in'); }, '0px 0px -15% 0px');
