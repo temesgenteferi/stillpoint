@@ -117,7 +117,7 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
 .principle p { font-size: 15px; line-height: 24px; color: var(--slate); }
 
 /* Pricing */
-.panel-sky { background: linear-gradient(180deg, #DCE9F5 0%, #EAF1F8 30%, #F7F8F8 62%); border-radius: 15px; padding-block: 128px 64px; }
+.panel-sky { background: linear-gradient(180deg, #DCE9F5 0%, #EAF1F8 30%, #F7F8F8 62%); border-radius: 15px; padding-block: 128px 0; }
 .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1088px; margin: 0 auto; }
 .plan { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 31px 32px 38px; display: grid; gap: 33px; align-content: start; }
 .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -165,8 +165,8 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
   .frame { gap: 72px; }
   /* The hero runs edge to edge (no 8px frame), so its content gets the frame's 8px added back */
   .hero-inner { padding-left: 24px; padding-right: 24px; }
-  /* Closing CTA: equal space above (pricing panel) and below (footer) = 40px + 72px gap */
-  .panel-sky { padding-bottom: 40px; }
+  /* Pricing fades into the page, so it adds no bottom padding: the dawn panel then sits one frame gap from pricing and from the footer */
+  .panel-sky { padding-bottom: 0; }
   .closing { padding-bottom: 40px; }
 }
 @media (max-width: 600px) {
