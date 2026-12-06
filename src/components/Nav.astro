@@ -1,0 +1,24 @@
+---
+import { mainNav, type PageKey } from '../data/site';
+
+interface Props {
+  active?: PageKey;
+}
+const { active } = Astro.props;
+---
+<div class="wrap nav">
+  <div class="nav-bar">
+    <a href="/" aria-label="Stillpoint home"><img src="/assets/logo-nav.svg" width="136" height="29" alt="stillpoint" /></a>
+    <nav class="nav-links" aria-label="Main">
+      {mainNav.map((l) => <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="nav-end">
+      <a class="btn sm" href="#join">Join the waitlist</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="menu-panel" id="menu" aria-label="Menu">
+    {mainNav.map((l) => <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
+    <a class="btn" href="#join">Join the waitlist</a>
+  </nav>
+</div>

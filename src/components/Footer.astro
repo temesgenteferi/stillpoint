@@ -1,0 +1,23 @@
+---
+import { footerColumns } from '../data/site';
+const year = 2026;
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="/assets/logo-footer.svg" width="124" height="26" alt="stillpoint" />
+        <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
+      </div>
+      {footerColumns.map((col) => (
+        <nav class="foot-col" aria-label={col.title}>
+          <h4>{col.title}</h4>
+          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} Stillpoint ApS. All rights reserved.</span><span>Made calmly in Copenhagen</span>
+    </div>
+  </div>
+</footer>
