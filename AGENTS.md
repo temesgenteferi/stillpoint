@@ -21,6 +21,7 @@ Read `README.md` first for the layout of the repo. These are the rules that keep
 - Assets are referenced as `/assets/...` and live in `public/assets/`.
 - Nav and footer links come from `src/data/site.ts`. Don't hand-write them in pages.
 - Each page passes `title`, `description` and `active` (the nav key) to `Layout`. Only the home page passes `home`.
+- A page without its own `id="join"` waitlist section passes `joinHref="/#join"` so the waitlist links still land somewhere (see `404.astro`).
 - New sections that repeat across pages should become components in `src/components/`.
 
 ## Copy

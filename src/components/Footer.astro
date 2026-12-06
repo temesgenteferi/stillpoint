@@ -1,5 +1,9 @@
 ---
 import { footerColumns } from '../data/site';
+interface Props {
+  joinHref?: string;
+}
+const { joinHref = "#join" } = Astro.props;
 const year = 2026;
 ---
 <footer class="footer">
@@ -12,7 +16,7 @@ const year = 2026;
       {footerColumns.map((col) => (
         <nav class="foot-col" aria-label={col.title}>
           <h4>{col.title}</h4>
-          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          {col.links.map((l) => <a href={l.href === "#join" ? joinHref : l.href}>{l.label}</a>)}
         </nav>
       ))}
     </div>

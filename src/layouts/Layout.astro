@@ -11,8 +11,10 @@ interface Props {
   active?: PageKey;
   /** The home page uses the plain hero; inner pages add the "page" variant. */
   home?: boolean;
+  /** Set to "/#join" on pages that have no waitlist section of their own. */
+  joinHref?: string;
 }
-const { title, description, active, home = false } = Astro.props;
+const { title, description, active, home = false, joinHref = "#join" } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -33,11 +35,11 @@ const { title, description, active, home = false } = Astro.props;
   <body>
     <div class="frame">
       <header class:list={['hero', { page: !home }]} id="top">
-        <Nav active={active} />
+        <Nav active={active} joinHref={joinHref} />
         <slot name="hero" />
       </header>
       <slot />
-      <Footer />
+      <Footer joinHref={joinHref} />
     </div>
     <script>
       import '../scripts/main.js';

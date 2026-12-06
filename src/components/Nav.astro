@@ -3,8 +3,10 @@ import { mainNav, type PageKey } from '../data/site';
 
 interface Props {
   active?: PageKey;
+  /** Where "Join the waitlist" points. Pages without a #join section link to the home one. */
+  joinHref?: string;
 }
-const { active } = Astro.props;
+const { active, joinHref = "#join" } = Astro.props;
 ---
 <div class="wrap nav">
   <div class="nav-bar">
@@ -13,12 +15,12 @@ const { active } = Astro.props;
       {mainNav.map((l) => <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <div class="nav-end">
-      <a class="btn sm" href="#join">Join the waitlist</a>
+      <a class="btn sm" href={joinHref}>Join the waitlist</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
   <nav class="menu-panel" id="menu" aria-label="Menu">
     {mainNav.map((l) => <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
-    <a class="btn" href="#join">Join the waitlist</a>
+    <a class="btn" href={joinHref}>Join the waitlist</a>
   </nav>
 </div>
