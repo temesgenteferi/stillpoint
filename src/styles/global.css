@@ -704,7 +704,7 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
 .stack { --head: 64px; display: grid; gap: 24px; }
 .stack .s { position: sticky; top: calc(96px + var(--i) * var(--head)); border-radius: 25px; border: 1px solid var(--line); box-shadow: 0 -18px 36px -30px rgba(23, 25, 28, 0.32); overflow: hidden; }
 .stack .s-head { height: var(--head); display: flex; align-items: center; gap: 12px; padding: 0 40px; border-bottom: 1px solid rgba(47, 91, 134, 0.08); }
-.stack .s-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--white); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--deep); font-variant-numeric: tabular-nums; }
+.stack .s-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(47, 91, 134, 0.16); font-size: 12px; font-weight: 500; color: var(--deep); font-variant-numeric: tabular-nums; }
 .stack .s .k { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
 .stack .s-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 64px; align-items: end; padding: 40px 40px 48px; min-height: 280px; }
 .stack .s h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; max-width: 520px; }
@@ -712,9 +712,10 @@ h3 { font-size: 17px; font-weight: 500; line-height: 22.95px; }
 .stack .s1 { background: linear-gradient(160deg, var(--haze) 0%, var(--cloud) 100%); }
 .stack .s2 { background: linear-gradient(160deg, var(--horizon) 0%, #F5F1EC 100%); }
 .stack .s2 .s-head { border-bottom-color: rgba(94, 102, 112, 0.1); }
+.stack .s2 .s-num { border-color: rgba(94, 102, 112, 0.18); color: var(--slate); }
 .stack .s3 { background: linear-gradient(160deg, var(--night-1) 0%, var(--night-2) 70%); border-color: var(--night-line); }
 .stack .s3 .s-head { border-bottom-color: var(--night-line); }
-.stack .s3 .s-num { background: var(--night-chip); border-color: #34465C; color: var(--sky); }
+.stack .s3 .s-num { background: rgba(185, 211, 236, 0.06); border-color: var(--night-line); color: var(--night-muted); }
 .stack .s3 .k { color: var(--night-muted); }
 .stack .s3 h2 { color: var(--night-fg); }
 .stack .s3 p { color: var(--night-dim); }
