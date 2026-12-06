@@ -2,7 +2,7 @@
 
 Marketing site for Stillpoint, a calm calendar from Copenhagen that turns meetings into short async notes.
 
-Built with [Astro](https://astro.build) as a fully static site, deployed by Cloudflare Pages.
+Built with [Astro](https://astro.build) as a fully static site, served by Cloudflare Workers.
 
 ## Run it
 
@@ -49,11 +49,13 @@ npm run preview   # serve the built dist/ locally
 
 ## Deploy
 
-Cloudflare Pages builds on every push to `main`:
+Cloudflare Workers (static assets) builds on every push. `wrangler.jsonc` tells it to serve `dist/` and to use the site's own 404 page.
+
+In the Cloudflare dashboard, under the worker's **Settings → Builds**:
 
 - Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `NODE_VERSION=24` (or rely on `.node-version`)
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/` (the repo root)
 
 ## History
 

@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Static marketing site for Stillpoint, served by Cloudflare Pages.
+// Static marketing site for Stillpoint, served by Cloudflare Workers (see wrangler.jsonc).
 export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
