@@ -1,48 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How it works · Stillpoint</title>
-<meta name="description" content="How Stillpoint reads your week, flags meetings that could be async and drafts the note for you.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#B9D3EC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div class="frame">
-  <header class="hero page" id="top">
-    <div class="wrap nav">
-      <div class="nav-bar">
-        <a href="index.html" aria-label="Stillpoint home"><img src="assets/logo-nav.svg" width="136" height="29" alt="stillpoint"></a>
-        <nav class="nav-links" aria-label="Main">
-          <a href="how-it-works.html" aria-current="page">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        </nav>
-        <div class="nav-end">
-          <a class="btn sm" href="#join">Join the waitlist</a>
-          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-        </div>
-      </div>
-      <nav class="menu-panel" id="menu" aria-label="Menu">
-          <a href="how-it-works.html" aria-current="page">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        <a class="btn" href="#join">Join the waitlist</a>
-      </nav>
-    </div>
-
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="How it works · Stillpoint"
+  description="How Stillpoint reads your week, flags meetings that could be async and drafts the note for you."
+  active="how"
+>
+  <Fragment slot="hero">
     <div class="wrap hero-inner">
       <span class="eyebrow">How it works</span>
       <h1>From meeting to note in three quiet steps.</h1>
       <p class="lede">Stillpoint reads your team's calendar, finds the meetings that could be a message, and drafts the note for you. Nothing changes until you say yes.</p>
     </div>
-  </header>
+  </Fragment>
 
   <section class="wrap" style="padding-top:35px">
     <nav class="step-tabs" aria-label="Steps"><div class="step-tabs-inner" data-step-tabs><span class="slider" aria-hidden="true"></span><a href="#connect"><span>01</span>Connect</a><a href="#review"><span>02</span>Review</a><a href="#replace"><span>03</span>Replace</a></div></nav>
@@ -188,8 +158,8 @@
       </div>
       <div class="wide">
         <div class="approve-stack">
-          <div class="approve"><img class="avatar" src="assets/photos/quote-maja.jpg" width="200" height="247" alt="" loading="lazy"><span><b>Maja approved</b> · Friday recap is now a note</span><span class="pill">Sent</span></div>
-          <div class="approve"><img class="avatar" src="assets/photos/quote-jonas.jpg" width="200" height="200" alt="" loading="lazy"><span><b>Jonas kept</b> · Client workshop stays on the calendar</span><span class="pill keep">Kept</span></div>
+          <div class="approve"><img class="avatar" src="/assets/photos/quote-maja.jpg" width="200" height="247" alt="" loading="lazy"><span><b>Maja approved</b> · Friday recap is now a note</span><span class="pill">Sent</span></div>
+          <div class="approve"><img class="avatar" src="/assets/photos/quote-jonas.jpg" width="200" height="200" alt="" loading="lazy"><span><b>Jonas kept</b> · Client workshop stays on the calendar</span><span class="pill keep">Kept</span></div>
         </div>
         <div class="b-text"><h3>People have the final say</h3><p>Stillpoint suggests and drafts. The organiser approves, edits or keeps the meeting, and nothing changes until they do.</p></div>
       </div>
@@ -224,25 +194,4 @@
     <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
     </div>
   </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <img src="assets/logo-footer.svg" width="124" height="26" alt="stillpoint">
-          <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
-        </div>
-        <nav class="foot-col" aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="principles.html">Principles</a><a href="pricing.html">Pricing</a><a href="#join">Join the waitlist</a></nav>
-        <nav class="foot-col" aria-label="Resources"><h4>Resources</h4><a href="meeting-guide.html">Meeting guide</a><a href="blog.html">Blog</a></nav>
-        <nav class="foot-col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="careers.html">Careers</a><a href="about.html#contact">Contact</a></nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© 2026 Stillpoint ApS. All rights reserved.</span><span>Made calmly in Copenhagen</span>
-      </div>
-    </div>
-  </footer>
-</div>
-
-<script src="main.js"></script>
-</body>
-</html>
+</Layout>

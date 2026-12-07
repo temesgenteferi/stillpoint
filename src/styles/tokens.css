@@ -1,0 +1,12 @@
+:root {
+  --sky: #B9D3EC; --haze: #DCE9F5; --cloud: #F7F8F8; --horizon: #ECE6DE;
+  --ink: #17191C; --slate: #5E6670; --deep: #2F5B86; --deep-ink: #1F3F5E;
+  --tint: #F3F5F8; --line: #E3E6E8; --line-strong: #CDD3D8; --white: #FFFFFF;
+  --night-1: #1C2633; --night-2: #17191C; --night-card: #20242A; --night-line: #2D3238;
+  --night-fg: #EEF0F2; --night-muted: #9AA3AD; --night-dim: #858D97; --night-chip: #26364A;
+  --block: #C9DAEA; --ghost: rgba(47, 91, 134, 0.06);
+  --dot: linear-gradient(160deg, #8FAFCF 0%, #C9DAEA 55%, #E6DED4 100%);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w: 1120px;
+  color-scheme: light;
+}

@@ -1,48 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meeting guide · Stillpoint</title>
-<meta name="description" content="A practical guide for small teams: check whether a meeting should be a note, and copy ready-made note templates.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#B9D3EC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div class="frame">
-  <header class="hero page" id="top">
-    <div class="wrap nav">
-      <div class="nav-bar">
-        <a href="index.html" aria-label="Stillpoint home"><img src="assets/logo-nav.svg" width="136" height="29" alt="stillpoint"></a>
-        <nav class="nav-links" aria-label="Main">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        </nav>
-        <div class="nav-end">
-          <a class="btn sm" href="#join">Join the waitlist</a>
-          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-        </div>
-      </div>
-      <nav class="menu-panel" id="menu" aria-label="Menu">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        <a class="btn" href="#join">Join the waitlist</a>
-      </nav>
-    </div>
-
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Meeting guide · Stillpoint"
+  description="A practical guide for small teams: check whether a meeting should be a note, and copy ready-made note templates."
+  active="guide"
+>
+  <Fragment slot="hero">
     <div class="wrap hero-inner">
       <span class="eyebrow">Meeting guide</span>
       <h1>When to meet, and when to write.</h1>
       <p class="lede">A short, practical guide for small teams. Check a meeting in four questions, then use a ready-made note to replace it.</p>
     </div>
-  </header>
+  </Fragment>
 
   <section class="wrap" style="padding-top:35px">
     <div class="head">
@@ -165,25 +135,4 @@ Have a quiet weekend.</pre>
     <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
     </div>
   </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <img src="assets/logo-footer.svg" width="124" height="26" alt="stillpoint">
-          <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
-        </div>
-        <nav class="foot-col" aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="principles.html">Principles</a><a href="pricing.html">Pricing</a><a href="#join">Join the waitlist</a></nav>
-        <nav class="foot-col" aria-label="Resources"><h4>Resources</h4><a href="meeting-guide.html">Meeting guide</a><a href="blog.html">Blog</a></nav>
-        <nav class="foot-col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="careers.html">Careers</a><a href="about.html#contact">Contact</a></nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© 2026 Stillpoint ApS. All rights reserved.</span><span>Made calmly in Copenhagen</span>
-      </div>
-    </div>
-  </footer>
-</div>
-
-<script src="main.js"></script>
-</body>
-</html>
+</Layout>

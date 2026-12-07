@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Page not found · Stillpoint"
+  description="This page doesn't exist. Head back to Stillpoint, the calm calendar for small teams."
+  joinHref="/#join"
+>
+  <Fragment slot="hero">
+    <div class="wrap hero-inner notfound">
+      <div class="sunrise" aria-hidden="true"><span class="sun"></span></div>
+      <span class="eyebrow">404 · Nothing scheduled here</span>
+      <h1>This page took the morning off.</h1>
+      <p class="lede">The link may be old, or the page has moved. Everything else is right where you left it.</p>
+      <div class="notfound-actions">
+        <a class="btn" href="/">Back to home</a>
+        <a class="btn soft" href="/how-it-works">See how it works</a>
+      </div>
+    </div>
+  </Fragment>
+</Layout>

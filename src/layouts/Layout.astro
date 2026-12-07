@@ -1,0 +1,48 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import type { PageKey } from '../data/site';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: PageKey;
+  /** The home page uses the plain hero; inner pages add the "page" variant. */
+  home?: boolean;
+  /** Set to "/#join" on pages that have no waitlist section of their own. */
+  joinHref?: string;
+}
+const { title, description, active, home = false, joinHref = "#join" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#B9D3EC" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <div class="frame">
+      <header class:list={['hero', { page: !home }]} id="top">
+        <Nav active={active} joinHref={joinHref} />
+        <slot name="hero" />
+      </header>
+      <slot />
+      <Footer joinHref={joinHref} />
+    </div>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

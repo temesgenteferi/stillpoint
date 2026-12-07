@@ -1,0 +1,17 @@
+// Cloudflare Workers config: serve the built Astro site as static assets.
+{
+  "name": "stillpoint",
+  "compatibility_date": "2026-12-01",
+  // Build the site before every deploy or preview, so dist/ always exists
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    // Astro builds the site into dist/
+    "directory": "./dist",
+    // Unknown addresses get the site's own 404 page
+    "not_found_handling": "404-page"
+  },
+  // Required by `wrangler preview` (branch previews). Can stay empty.
+  "previews": {}
+}

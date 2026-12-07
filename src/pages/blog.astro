@@ -1,53 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blog · Stillpoint</title>
-<meta name="description" content="Still notes: short essays from Stillpoint on meetings, async work and building calm software.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#B9D3EC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div class="frame">
-  <header class="hero page" id="top">
-    <div class="wrap nav">
-      <div class="nav-bar">
-        <a href="index.html" aria-label="Stillpoint home"><img src="assets/logo-nav.svg" width="136" height="29" alt="stillpoint"></a>
-        <nav class="nav-links" aria-label="Main">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        </nav>
-        <div class="nav-end">
-          <a class="btn sm" href="#join">Join the waitlist</a>
-          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-        </div>
-      </div>
-      <nav class="menu-panel" id="menu" aria-label="Menu">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        <a class="btn" href="#join">Join the waitlist</a>
-      </nav>
-    </div>
-
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Blog · Stillpoint"
+  description="Still notes: short essays from Stillpoint on meetings, async work and building calm software."
+  active="blog"
+>
+  <Fragment slot="hero">
     <div class="wrap hero-inner">
       <span class="eyebrow">Blog</span>
       <h1 class="pub-title">Still notes</h1>
       <p class="lede">Short essays on meetings, async work and building calm software. Written slowly, published monthly.</p>
     </div>
-  </header>
+  </Fragment>
 
   <section class="wrap" style="padding-top:35px">
     <div class="featured">
       <a class="post" href="#top">
-        <div class="cover photo"><img src="assets/photos/studio-walk.webp" width="1200" height="670" alt="" style="object-position:40% 40%"></div>
+        <div class="cover photo"><img src="/assets/photos/studio-walk.webp" width="1200" height="670" alt="" style="object-position:40% 40%"></div>
         <div class="post-body">
           <div class="meta"><span class="pill">Essay</span><span>Nov 2026</span><span>6 min read</span></div>
           <h3>The meeting that should have been a note is usually the one you run</h3>
@@ -123,25 +93,4 @@
     <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
     </div>
   </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <img src="assets/logo-footer.svg" width="124" height="26" alt="stillpoint">
-          <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
-        </div>
-        <nav class="foot-col" aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="principles.html">Principles</a><a href="pricing.html">Pricing</a><a href="#join">Join the waitlist</a></nav>
-        <nav class="foot-col" aria-label="Resources"><h4>Resources</h4><a href="meeting-guide.html">Meeting guide</a><a href="blog.html">Blog</a></nav>
-        <nav class="foot-col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="careers.html">Careers</a><a href="about.html#contact">Contact</a></nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© 2026 Stillpoint ApS. All rights reserved.</span><span>Made calmly in Copenhagen</span>
-      </div>
-    </div>
-  </footer>
-</div>
-
-<script src="main.js"></script>
-</body>
-</html>
+</Layout>

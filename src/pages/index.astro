@@ -1,42 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stillpoint · Fewer meetings. More stillness.</title>
-<meta name="description" content="Stillpoint finds the meetings your team doesn't need and turns them into short notes.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#B9D3EC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div class="frame">
-  <header class="hero" id="top">
-    <div class="wrap nav">
-      <div class="nav-bar">
-        <a href="index.html" aria-label="Stillpoint home"><img src="assets/logo-nav.svg" width="136" height="29" alt="stillpoint"></a>
-        <nav class="nav-links" aria-label="Main">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        </nav>
-        <div class="nav-end">
-          <a class="btn sm" href="#join">Join the waitlist</a>
-          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-        </div>
-      </div>
-      <nav class="menu-panel" id="menu" aria-label="Menu">
-          <a href="how-it-works.html">How it works</a>
-          <a href="about.html">About</a>
-          <a href="pricing.html">Pricing</a>
-        <a class="btn" href="#join">Join the waitlist</a>
-      </nav>
-    </div>
-
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Stillpoint · Fewer meetings. More stillness."
+  description="Stillpoint finds the meetings your team doesn't need and turns them into short notes."
+  active="home"
+  home
+>
+  <Fragment slot="hero">
     <div class="wrap hero-inner">
       <h1>Your week, with the noise taken out.</h1>
       <p class="lede">Stillpoint finds the meetings your team doesn't need and turns them into short notes.</p>
@@ -73,7 +44,7 @@
       </div>
       </div>
     </div>
-  </header>
+  </Fragment>
 
   <section id="problem" class="wrap" style="padding-top:35px">
     <div class="head">
@@ -134,7 +105,7 @@
           <div class="step-text"><h3>Writes the note</h3><p>One tap replaces the meeting with a short note drafted from the agenda. You review it before it's sent.</p></div>
         </div>
       </div>
-      <div class="more-row"><a class="more" href="how-it-works.html">See how it works</a></div>
+      <div class="more-row"><a class="more" href="/how-it-works">See how it works</a></div>
     </div>
   </section>
 
@@ -146,27 +117,27 @@
     </div>
     <div class="principles">
       <div class="principle">
-        <div class="icon"><img src="assets/icon-1.svg" width="19" height="19" alt=""></div>
+        <div class="icon"><img src="/assets/icon-1.svg" width="19" height="19" alt=""></div>
         <h3>No dashboards</h3>
         <p>Nothing new to check. Stillpoint works quietly inside the calendar your team already uses.</p>
       </div>
       <div class="principle">
-        <div class="icon"><img src="assets/icon-2.svg" width="19" height="19" alt=""></div>
+        <div class="icon"><img src="/assets/icon-2.svg" width="19" height="19" alt=""></div>
         <h3>No notifications by default</h3>
         <p>One short summary a week. Anything more is opt-in and easy to switch off.</p>
       </div>
       <div class="principle">
-        <div class="icon"><img src="assets/icon-3.svg" width="19" height="19" alt=""></div>
+        <div class="icon"><img src="/assets/icon-3.svg" width="19" height="19" alt=""></div>
         <h3>Suggests, never cancels</h3>
         <p>Nothing on your calendar changes until you say yes. You stay in charge of your team's time.</p>
       </div>
       <div class="principle">
-        <div class="icon"><img src="assets/icon-4.svg" width="19" height="19" alt=""></div>
+        <div class="icon"><img src="/assets/icon-4.svg" width="19" height="19" alt=""></div>
         <h3>Your calendar stays yours</h3>
         <p>Encrypted, never sold and never used to train AI models. Disconnect and it's deleted.</p>
       </div>
     </div>
-    <div class="more-row"><a class="more" href="principles.html">Read our principles</a></div>
+    <div class="more-row"><a class="more" href="/principles">Read our principles</a></div>
   </section>
 
   <section id="pricing" class="panel-sky">
@@ -198,7 +169,7 @@
           </div>
         </div>
       </div>
-      <div class="more-row"><a class="more" href="pricing.html">Compare plans in detail</a></div>
+      <div class="more-row"><a class="more" href="/pricing">Compare plans in detail</a></div>
     </div>
   </section>
 
@@ -216,25 +187,4 @@
     <p class="form-note" aria-live="polite">No spam. One email when we launch.</p>
     </div>
   </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <img src="assets/logo-footer.svg" width="124" height="26" alt="stillpoint">
-          <p>Fewer meetings. More stillness. A calm calendar for small teams, made in Copenhagen.</p>
-        </div>
-        <nav class="foot-col" aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="principles.html">Principles</a><a href="pricing.html">Pricing</a><a href="#join">Join the waitlist</a></nav>
-        <nav class="foot-col" aria-label="Resources"><h4>Resources</h4><a href="meeting-guide.html">Meeting guide</a><a href="blog.html">Blog</a></nav>
-        <nav class="foot-col" aria-label="Company"><h4>Company</h4><a href="about.html">About</a><a href="careers.html">Careers</a><a href="about.html#contact">Contact</a></nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© 2026 Stillpoint ApS. All rights reserved.</span><span>Made calmly in Copenhagen</span>
-      </div>
-    </div>
-  </footer>
-</div>
-
-<script src="main.js"></script>
-</body>
-</html>
+</Layout>
