@@ -1,0 +1,3 @@
+# GitHub language stats: leave the stylesheet out so the repo is labelled by its Astro pages.
+# Only affects the label on GitHub, not the site.
+src/styles/*.css linguist-detectable=false
